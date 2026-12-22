@@ -1,0 +1,12 @@
+import * as React from "react"
+const SvgComponent = (props) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 11 8"
+    fill="none"
+    {...props}
+  >
+    <path stroke="#000" d="M10.709 4.158H.999m0 0L4.578 1M1 4.158 4.577 7" />
+  </svg>
+)
+export default SvgComponent
