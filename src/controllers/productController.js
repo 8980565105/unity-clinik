@@ -552,7 +552,15 @@ const getPublicProductById = async (req, res) => {
 
 const getProductById = async (req, res) => {
   try {
-    const product = await Product.findById(req.params.id)
+    //    const filter = { _id: req.params.id };
+    // if (req.user?.role !== "admin") {
+    //   filter.status = "active";
+    // }
+    const filter = { _id: req.params.id };
+    if (req.user?.role !== "admin") {
+      filter.status = "active";
+    }
+    const product = await Product.findOne(filter)
       .populate("category_id", "name")
       .lean();
 
