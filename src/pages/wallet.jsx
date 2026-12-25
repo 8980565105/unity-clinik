@@ -173,8 +173,7 @@ export default function Wallet() {
     new Promise((resolve) => {
       if (window.Razorpay) return resolve(true);
       const script = document.createElement("script");
-      // script.src = "https://checkout.razorpay.com/v1/checkout.js";
-         script.src = "https://checkout.razorpay.com/v1/magic-checkout.js"
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
       script.async = true;
       script.onload = () => resolve(true);
       script.onerror = () => resolve(false);
